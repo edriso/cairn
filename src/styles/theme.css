@@ -1,0 +1,368 @@
+/* Cairn theme and layout.
+   Ported faithfully from the design prototype: calm, grounded, minimal, with a
+   single indigo accent. Serif (Newsreader) for display, humanist sans (Hanken
+   Grotesk) for UI, mono (IBM Plex Mono) for timers and labels.
+   Tailwind v4 is available via the import; the bespoke pieces below use CSS
+   variables so the look matches the prototype exactly. */
+@import 'tailwindcss';
+
+/* Expose the core tokens to Tailwind utilities too (v4 @theme). */
+@theme {
+  --color-bg: #17131e;
+  --color-surface: #1f1929;
+  --color-accent: #7c8bf5;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root {
+  --bg: #17131e;
+  --surface: #1f1929;
+  --surface-2: #281f35;
+  --line: rgba(255, 255, 255, 0.07);
+  --text: #ece8f1;
+  --text-dim: #a39bb0;
+  --text-faint: #6e6678;
+  --accent: #7c8bf5;
+  --on-accent: #131634;
+  --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
+  --accent-line: color-mix(in oklab, var(--accent) 32%, var(--line));
+  --radius: 18px;
+  --display: 'Newsreader', Georgia, serif;
+  --font: 'Hanken Grotesk', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f3f0f6;
+  --surface: #ffffff;
+  --surface-2: #f0ebf6;
+  --line: rgba(30, 20, 45, 0.1);
+  --text: #1c1726;
+  --text-dim: #5f586c;
+  --text-faint: #918aa0;
+  --on-accent: #1c1430;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Visible keyboard focus ring for accessibility. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- Layout ------------------------------------------------------------- */
+.c-app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+}
+.c-main {
+  flex: 1;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.c-col {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 30px 18px calc(120px + env(safe-area-inset-bottom));
+}
+.c-screen {
+  animation: cfade 0.4s ease both;
+}
+
+/* ---- Inputs ------------------------------------------------------------- */
+.c-input {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 13px;
+  padding: 13px 15px;
+  font-size: 15px;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.c-input::placeholder {
+  color: var(--text-faint);
+}
+.c-input:focus {
+  border-color: var(--accent-line);
+}
+
+/* ---- Mobile bottom nav -------------------------------------------------- */
+.c-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-top: 1px solid var(--line);
+}
+.c-tabbtn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 4px;
+  color: var(--text-faint);
+  font-family: var(--font);
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: color 0.2s;
+}
+.c-tabbtn.is-on {
+  color: var(--accent);
+}
+
+/* ---- Floating pause button (mobile) ------------------------------------- */
+.c-fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(78px + env(safe-area-inset-bottom));
+  z-index: 45;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 34px color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+/* ---- Mobile top controls (settings) ------------------------------------- */
+.c-mobile-top {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 14px;
+  z-index: 46;
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- Desktop rail ------------------------------------------------------- */
+.c-rail {
+  display: none;
+}
+@media (min-width: 760px) {
+  .c-rail {
+    display: flex;
+    flex-direction: column;
+    width: 230px;
+    flex-shrink: 0;
+    height: 100vh;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    border-right: 1px solid var(--line);
+    padding: 28px 18px;
+    background: color-mix(in oklab, var(--bg) 55%, var(--surface));
+  }
+  .c-bottom,
+  .c-fab,
+  .c-mobile-top {
+    display: none;
+  }
+  .c-col {
+    padding: 52px 38px 64px;
+  }
+}
+.c-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 28px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.c-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+}
+.c-rail-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.c-navitem {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-align: left;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.c-navitem:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.c-navitem.is-on {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.c-pausebtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-line);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.c-pausebtn:hover {
+  background: var(--accent-soft);
+}
+
+/* ---- Primitives --------------------------------------------------------- */
+.c-card {
+  transition:
+    border-color 0.2s ease,
+    transform 0.12s ease;
+}
+.c-card.c-tap:hover {
+  border-color: var(--accent-line);
+}
+.c-iconbtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.c-iconbtn:hover {
+  color: var(--accent);
+}
+.c-tap {
+  transition: transform 0.1s ease;
+}
+.c-tap:active {
+  transform: scale(0.96);
+}
+.c-btn {
+  transition:
+    filter 0.15s ease,
+    transform 0.1s ease;
+}
+.c-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+@keyframes cfade {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.c-fade {
+  animation: cfade 0.35s ease both;
+}
+.c-veil {
+  animation: cveil 0.4s ease both;
+}
+@keyframes cveil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.c-main::-webkit-scrollbar {
+  width: 10px;
+}
+.c-main::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 99px;
+  border: 3px solid var(--bg);
+}
+
+/* Honor users who prefer reduced motion: collapse animations and transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
