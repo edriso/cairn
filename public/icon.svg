@@ -1,0 +1,8 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cairn">
+  <rect width="512" height="512" fill="#17131e" />
+  <g fill="none" stroke="#7c8bf5" stroke-width="16">
+    <ellipse cx="256" cy="356" rx="116" ry="37" />
+    <ellipse cx="256" cy="262" rx="84" ry="32" />
+    <ellipse cx="256" cy="178" rx="53" ry="26" />
+  </g>
+</svg>
