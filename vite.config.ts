@@ -20,7 +20,8 @@ export default defineConfig({
         theme_color: '#17131e',
         background_color: '#17131e',
         display: 'standalone',
-        start_url: '/',
+        start_url: '/cairn/',
+        scope: '/cairn/',
         icons: [
           {
             src: 'icon.svg',
