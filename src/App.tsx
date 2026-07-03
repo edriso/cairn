@@ -7,7 +7,7 @@ import { ReflectScreen } from '@/features/reflect/reflect-screen';
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<NowScreen />} />
