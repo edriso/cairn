@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 
+test.use({ timezoneId: 'UTC' });
+
 test('walk the daily ritual: arrive, focus, breathe, release', async ({ page }) => {
+  // The next suggested stone changes in the evening; exercise the morning ritual.
+  await page.clock.setFixedTime(new Date('2026-09-06T09:00:00Z'));
   await page.goto('/');
   await expect(
     page.getByRole('heading', { name: /Good (morning|afternoon|evening)/ }),
@@ -8,7 +12,7 @@ test('walk the daily ritual: arrive, focus, breathe, release', async ({ page }) 
 
   // Arrive: set today's intention.
   await page.getByLabel("Today's intention").fill('write the report');
-  await page.getByRole('button', { name: 'Set' }).click();
+  await page.getByRole('button', { name: 'Set', exact: true }).click();
 
   // The next stone becomes a focus block.
   await expect(page.getByRole('button', { name: /Start a \d+-minute block/ })).toBeVisible();
